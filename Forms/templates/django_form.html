@@ -1,0 +1,24 @@
+{% extends "forms_layout.html" %}
+
+{% block form_content %}
+<form method="POST" enctype ="multipart/form-data"  action = "{% url 'simple_form' %}" novalidate>
+
+    {% for field in form %}
+        <div class="input-field col s12">
+            {{field.label_tag}}
+            {{field}}
+            <span class="helper-text" data-error="Can't be empty" data-success="right"></span>
+            {{field.help_text}}
+            {{field.errors}}
+        </div>
+    {% endfor %}
+    {% if not field.is_hidden %}
+    {% endif %}
+    
+    {% csrf_token %}
+
+    <button type="submit" class="waves-effect waves-light red accent-3 btn"><i class="material-icons left">open_in_new</i>Execute</i></button>
+
+
+</form>
+{% endblock form_content %}

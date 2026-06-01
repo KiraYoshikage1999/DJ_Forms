@@ -1,0 +1,26 @@
+.validate-required {
+    font-weight: bold;
+
+}
+
+.validate-required::after {
+    content: "*";
+}
+
+.errorlist li{
+    color: darkred;
+    font-style: italic;
+}
+
+.image-box {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    border: 1px solid darkred;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
